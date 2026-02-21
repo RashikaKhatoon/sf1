@@ -29,19 +29,21 @@ public class LandingPage extends AbstractComponent {
 	@FindBy(id="userPassword")
 	WebElement passwordEle;
 	
-	@FindBy(id="login")
+	@FindBy(xpath="//input[@id='login']")
 	WebElement submit;
 	
 	@FindBy(css="[class*='flyInOut']")
 	WebElement errorMessage;
 	
 	
-	public ProductCatalogue loginApplication(String email,String password)
+	public ProductCatalogue loginApplication(String email,String password) throws InterruptedException
 	{
+		ProductCatalogue productCatalogue = new ProductCatalogue(driver);
 		userEmail.sendKeys(email);
 		passwordEle.sendKeys(password);
+		Thread.sleep(5000);		
 		submit.click();
-		ProductCatalogue productCatalogue = new ProductCatalogue(driver);
+		
 		return productCatalogue;
 	}
 	

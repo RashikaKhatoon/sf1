@@ -10,7 +10,7 @@ import rahulshettyacademy.projectobjects.*;
 public class ErrorValidations extends BaseTest {
 
     @Test(retryAnalyzer = Retry.class)
-    public void LoginErrorValidation() {
+    public void LoginErrorValidation() throws InterruptedException {
 
         landingPage.loginApplication(
                 "rashika2001khatoon@gmail.com",
